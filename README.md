@@ -1,1 +1,60 @@
-# CODECRAFT_CS_02
+## Image Encryption
+## Introduction
+The Image Encryption using Pixel Manipulation project demonstrates how an image can be encrypted using a very simple technique. 
+The program changes the RGB pixel values using a secret key so the final image becomes scrambled and unreadable.
+This README is kept very simple so you can use it easily in school/college projects or GitHub.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What Is Pixel-Based Encryption?
+It is a method where:
+- Every image is made of thousands of pixels
+- Each pixel has 3 values: Red, Green, Blue
+- We apply a simple formula to every pixel:
+new_pixel = old_pixel XOR key
+
+## Features
+- Encrypt any JPG/PNG image
+- Decrypt back to original
+- Very fast
+- Beginner-friendly
+- Uses a simple XOR key
+- Works with any size image
+
+## Files Included
+- encrypt.py — Encrypts the input image
+- decrypt.py — Decrypts the encrypted image
+- input.jpg — The original image
+- encrypted.jpg — The scrambled output
+- decrypted.jpg — Restored original image
+
+## How the Program Works
+1. Put input.jpg in the folder
+2. encrypt.py reads pixels
+3. Applies XOR with key
+4. Saves encrypted.jpg
+5. decrypt.py restores original
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Python Code (encrypt.py)
+from PIL import Image
+KEY = 123
+img = Image.open("input.jpg")
+pixels = img.load()
+for i in range(img.width):
+    for j in range(img.height):
+        r,g,b = pixels[i,j]
+        pixels[i,j] = (r ^ KEY, g ^ KEY, b ^ KEY)
+img.save("encrypted.jpg")
+
+## Python Code (decrypt.py)
+from PIL import Image
+KEY = 123
+img = Image.open("encrypted.jpg")
+pixels = img.load()
+for i in range(img.width):
+    for j in range(img.height):
+        r,g,b = pixels[i,j]
+        pixels[i,j] = (r ^ KEY, g ^ KEY, b ^ KEY)
+img.save("decrypted.jpg")
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Author
+Jyotirmoy Mahapatra
+
