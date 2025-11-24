@@ -35,44 +35,31 @@ new_pixel = old_pixel XOR key
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Python Code (encrypt.py)
 from PIL import Image
-
-# Load Image
-img = Image.open("task2/input.jpg")
-pixels = img.load()
-
-width, height = img.size
-
-# Encryption Logic
-for x in range(width):
-    for y in range(height):
-        r, g, b = pixels[x, y]
-        
-        # Encryption operations
-        r = (r + 50) % 256
-        g = (g ^ 123)
-        b = 255 - b
-        
-        pixels[x, y] = (r, g, b)
-
-# Save Encrypted Image
-img.save("encrypted.jpg")
-print("Encryption Complete! Saved as encrypted.jpg")
-
-## Python Code (decrypt.py)
-from PIL import Image
-# Encrypted image ko open karo
 img = Image.open("encrypted.jpg")
 pixels = img.load()
 
 width, height = img.size
 
-# Pixel-wise decryption (same XOR key)
 for x in range(width):
     for y in range(height):
         r, g, b = pixels[x, y]
         pixels[x, y] = (r ^ 100, g ^ 100, b ^ 100)
 
-# Save as decrypted.jpg
+img.save("decrypted.jpg")
+print("Decryption Complete! Saved as decrypted.jpg")
+
+## Python Code (decrypt.py)
+from PIL import Image
+img = Image.open("encrypted.jpg")
+pixels = img.load()
+
+width, height = img.size
+
+for x in range(width):
+    for y in range(height):
+        r, g, b = pixels[x, y]
+        pixels[x, y] = (r ^ 100, g ^ 100, b ^ 100)
+
 img.save("decrypted.jpg")
 print("Decryption Complete! Saved as decrypted.jpg")
 
