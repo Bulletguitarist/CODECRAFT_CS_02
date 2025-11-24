@@ -1,5 +1,4 @@
 from PIL import Image
-# Encrypted image ko open karo
 img = Image.open("encrypted.jpg")
 pixels = img.load()
 
@@ -14,3 +13,4 @@ for x in range(width):
 # Save as decrypted.jpg
 img.save("decrypted.jpg")
 print("Decryption Complete! Saved as decrypted.jpg")
+
